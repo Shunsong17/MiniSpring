@@ -9,7 +9,7 @@
 |---|---|
 | `minispring-project/pom.xml` | 父工程（release 21、JUnit 5.11.4、surefire 3.5.6）；**B 后续在此追加 demo 模块** |
 | `minispring-project/minispring-core/` | 35 个源文件：容器内核 + 4 个注解 + 异常体系 + 两个接缝 |
-| `minispring-project/minispring-tests/` | 13 个测试替身 + 5 个测试类（T01—T08、异常测试） |
+| `minispring-project/minispring-tests/` | 21 个测试替身 + 5 个测试类（T01—T08、异常测试） |
 | `minispring-project/.gitignore` | 忽略 `target/`、IDE 目录、日志 |
 | `docs/A-框架设计素材.docx` | 图 2、图 3、问题/计算/结构模型、框架三处模式、契约、测试证据 |
 | `docs/figures/*.png` | 两张图的 PNG（200 dpi），可直接插入总设计文档 |
