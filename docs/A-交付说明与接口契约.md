@@ -23,6 +23,18 @@ cd minispring-project
 mvn clean verify          # 构建 + 17 项测试
 ```
 
+答辩现场演示（不需要 IDE、不需要 JUnit，直接跑一个 main）：
+
+```powershell
+# 在仓库根目录（综合大作业/）执行
+chcp 65001
+java "-Dstdout.encoding=UTF-8" -cp minispring-project/minispring-core/target/classes docs/DefenseDemo.java
+```
+
+演示依次覆盖：register 只存定义、start 不预创建、singleton 同一引用、prototype 每次新建、
+`@Qualifier` 精确选择、缺失/歧义/循环三类错误信息、关闭时逆序销毁、重复 close 幂等、关闭后拒绝获取。
+预期最后一行输出 `java exit=0`，全程无需联网。
+
 最小用法：
 
 ```java
