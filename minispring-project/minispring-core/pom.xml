@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>edu.course</groupId>
+        <artifactId>minispring-project</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>minispring-core</artifactId>
+    <name>MiniSpring Core</name>
+    <description>容器与 AOP 内核；不得依赖任何业务模块或 Spring/Guice 等现成容器</description>
+
+    <!--
+        刻意保持零依赖：minispring-core 只使用 JDK。
+        业务模块依赖 core，core 绝不反向依赖 demo-venue / demo-library。
+    -->
+    <dependencies>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
