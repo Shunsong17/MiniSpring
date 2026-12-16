@@ -1,0 +1,43 @@
+{
+  "baselineCommit": "d7a9108b06f8d36b643b9fcc37a11ec104d1c275",
+  "unchanged": [
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\CampusNoticeSender.java",
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\EmailNoticeSender.java",
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\NoticeSender.java",
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\RecordingNoticeSender.java",
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\VenueOperations.java",
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\VenueStore.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\AbstractBorrowWorkflow.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\AuditListener.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\Book.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BookCatalog.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BookState.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowEventPublisher.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowPolicy.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowPolicyRouter.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowRecord.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowRecordStore.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowRequest.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\BorrowSucceededEvent.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\CampusBorrowWorkflow.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\EmailNoticeSender.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\LegacySmsClient.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\LibraryOperations.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\NoticeFailedException.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\NoticeListener.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\NoticeSender.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\SmsNoticeAdapter.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\StudentPolicy.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\TeacherPolicy.java",
+    "minispring-tests\\src\\test\\java\\edu\\whu\\minispring\\demo\\library\\BorrowEventTest.java",
+    "minispring-tests\\src\\test\\java\\edu\\whu\\minispring\\demo\\library\\BorrowRulesTest.java",
+    "minispring-tests\\src\\test\\java\\edu\\whu\\minispring\\demo\\library\\LibraryFixture.java",
+    "minispring-tests\\src\\test\\java\\edu\\whu\\minispring\\demo\\library\\SmsNoticeAdapterTest.java",
+    "minispring-tests\\src\\test\\java\\edu\\whu\\minispring\\demo\\venue\\VenueBusinessTest.java"
+  ],
+  "modified": [
+    "demo-venue\\src\\main\\java\\edu\\whu\\minispring\\demo\\venue\\VenueService.java",
+    "demo-library\\src\\main\\java\\edu\\whu\\minispring\\demo\\library\\LibraryService.java"
+  ],
+  "missing": []
+}

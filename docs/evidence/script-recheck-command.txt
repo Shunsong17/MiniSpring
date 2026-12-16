@@ -1,0 +1,4 @@
+﻿Started=2026-12-16T22:01:03.1670132+08:00
+CacheInitiallyEmpty=False
+ResumeCache=True
+mvn -B -ntp -Dmaven.repo.local=D:\Codex\work\minispring-b\maven-empty-20261216 -Dmaven.wagon.http.retryHandler.count=3 clean verify

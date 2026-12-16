@@ -1,0 +1,79 @@
+﻿[
+    {
+        "Class":  "edu.whu.minispring.demo.library.BorrowEventTest",
+        "Tests":  2,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.BorrowRulesTest",
+        "Tests":  9,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.BusinessAopCompatibilityTest",
+        "Tests":  4,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.SmsNoticeAdapterTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.venue.VenueBusinessTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.InvocationContractTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.T09ProxyChainTest",
+        "Tests":  9,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.T10ExceptionChainTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.T11ProxyBoundaryTest",
+        "Tests":  4,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.T12MetricsTest",
+        "Tests":  5,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.framework.T13MetricsBoundaryTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    }
+]

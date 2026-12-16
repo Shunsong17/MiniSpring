@@ -1,0 +1,83 @@
+{
+  "directory": "D:\\Codex\\work\\minispring-b\\extracted-stage-verification",
+  "results": [
+    {
+      "name": "clean-copy-verify",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp clean verify",
+      "exitCode": 0,
+      "expectedTests": 48,
+      "actual": [
+        48,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "a7e0d8350add85966538bfdacc3cc3058a738f6453be09713fd221ac38d9984c"
+    },
+    {
+      "name": "venue",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp -pl minispring-tests -am -Dtest=VenueBusinessTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "expectedTests": 3,
+      "actual": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "52e406370df6332d41a2b9996b3cfab7604e1dad281ae53ab3028464421b0a8f"
+    },
+    {
+      "name": "library",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp -pl minispring-tests -am -Dtest=BorrowRulesTest,BorrowEventTest,SmsNoticeAdapterTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "expectedTests": 14,
+      "actual": [
+        14,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "e44ff429e0e1e76c671a2d69c42e4faf4a8dc546062222c776a0b3b917965b70"
+    },
+    {
+      "name": "business-aop",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp -pl minispring-tests -am -Dtest=BusinessAopCompatibilityTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "expectedTests": 4,
+      "actual": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "7f7f84f82ef648ad658b9c987102e079d04381266236b59da36bc0cd9e1b04f7"
+    },
+    {
+      "name": "framework-b",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp -pl minispring-tests -am -Dtest=T09*,T10*,T11*,T12*,T13*,InvocationContractTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "expectedTests": 27,
+      "actual": [
+        27,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "baf1d2b3b8db93d7219ab4d067b3009f2952eef332f491c5a4e229546f8aa743"
+    },
+    {
+      "name": "final-verify",
+      "command": "C:\\Users\\93078\\Tools\\apache-maven-3.9.11\\bin\\mvn.CMD -B -ntp clean verify",
+      "exitCode": 0,
+      "expectedTests": 48,
+      "actual": [
+        48,
+        0,
+        0,
+        0
+      ],
+      "logSha256": "4c9b45024916655db7bdf922fffbd67eb46c06b0d4efa3863d286db0a0d225f6"
+    }
+  ]
+}
