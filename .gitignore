@@ -1,0 +1,6 @@
+**/target/
+.idea/
+.vscode/
+*.log
+!docs/evidence/*.log
+.DS_Store

@@ -1,0 +1,169 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] minispring-project                                                 [pom]
+[INFO] minispring-core                                                    [jar]
+[INFO] demo-venue                                                         [jar]
+[INFO] demo-library                                                       [jar]
+[INFO] minispring-tests                                                   [jar]
+[INFO] 
+[INFO] ---------------< edu.whu.minispring:minispring-project >----------------
+[INFO] Building minispring-project 1.0-SNAPSHOT                           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ minispring-project ---
+[INFO] 
+[INFO] -----------------< edu.whu.minispring:minispring-core >-----------------
+[INFO] Building minispring-core 1.0-SNAPSHOT                              [2/5]
+[INFO]   from minispring-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ minispring-core ---
+[INFO] Deleting C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minispring-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minispring-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ minispring-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ minispring-core ---
+[INFO] Building jar: C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\target\minispring-core-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< edu.whu.minispring:demo-venue >--------------------
+[INFO] Building demo-venue 1.0-SNAPSHOT                                   [3/5]
+[INFO]   from demo-venue\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ demo-venue ---
+[INFO] Deleting C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-venue\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ demo-venue ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-venue\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ demo-venue ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ demo-venue ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-venue\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ demo-venue ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ demo-venue ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ demo-venue ---
+[INFO] Building jar: C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-venue\target\demo-venue-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< edu.whu.minispring:demo-library >-------------------
+[INFO] Building demo-library 1.0-SNAPSHOT                                 [4/5]
+[INFO]   from demo-library\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ demo-library ---
+[INFO] Deleting C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-library\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ demo-library ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-library\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ demo-library ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ demo-library ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-library\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ demo-library ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ demo-library ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ demo-library ---
+[INFO] Building jar: C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\demo-library\target\demo-library-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------< edu.whu.minispring:minispring-tests >-----------------
+[INFO] Building minispring-tests 1.0-SNAPSHOT                             [5/5]
+[INFO]   from minispring-tests\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ minispring-tests ---
+[INFO] Deleting C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-tests\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ minispring-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-tests\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minispring-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ minispring-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-tests\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minispring-tests ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ minispring-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.whu.minispring.demo.library.BorrowEventTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in edu.whu.minispring.demo.library.BorrowEventTest
+[INFO] Running edu.whu.minispring.demo.library.BorrowRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.whu.minispring.demo.library.BorrowRulesTest
+[INFO] Running edu.whu.minispring.demo.library.BusinessAopCompatibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in edu.whu.minispring.demo.library.BusinessAopCompatibilityTest
+[INFO] Running edu.whu.minispring.demo.library.SmsNoticeAdapterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.whu.minispring.demo.library.SmsNoticeAdapterTest
+[INFO] Running edu.whu.minispring.demo.venue.VenueBusinessTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.whu.minispring.demo.venue.VenueBusinessTest
+[INFO] Running edu.whu.minispring.framework.InvocationContractTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.whu.minispring.framework.InvocationContractTest
+[INFO] Running edu.whu.minispring.framework.T09ProxyChainTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.whu.minispring.framework.T09ProxyChainTest
+[INFO] Running edu.whu.minispring.framework.T10ExceptionChainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.whu.minispring.framework.T10ExceptionChainTest
+[INFO] Running edu.whu.minispring.framework.T11ProxyBoundaryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.whu.minispring.framework.T11ProxyBoundaryTest
+[INFO] Running edu.whu.minispring.framework.T12MetricsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.whu.minispring.framework.T12MetricsTest
+[INFO] Running edu.whu.minispring.framework.T13MetricsBoundaryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.whu.minispring.framework.T13MetricsBoundaryTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ minispring-tests ---
+[INFO] Skipping packaging of the jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for minispring-project 1.0-SNAPSHOT:
+[INFO] 
+[INFO] minispring-project ................................. SUCCESS [  0.204 s]
+[INFO] minispring-core .................................... SUCCESS [02:07 min]
+[INFO] demo-venue ......................................... SUCCESS [  0.247 s]
+[INFO] demo-library ....................................... SUCCESS [  0.463 s]
+[INFO] minispring-tests ................................... SUCCESS [ 21.856 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:30 min
+[INFO] Finished at: 2026-12-16T21:59:47+08:00
+[INFO] ------------------------------------------------------------------------

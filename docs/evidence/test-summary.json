@@ -1,0 +1,90 @@
+[
+  {
+    "name": "edu.whu.minispring.demo.library.BorrowEventTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.073"
+  },
+  {
+    "name": "edu.whu.minispring.demo.library.BorrowRulesTest",
+    "tests": "9",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.012"
+  },
+  {
+    "name": "edu.whu.minispring.demo.library.BusinessAopCompatibilityTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.026"
+  },
+  {
+    "name": "edu.whu.minispring.demo.library.SmsNoticeAdapterTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.004"
+  },
+  {
+    "name": "edu.whu.minispring.demo.venue.VenueBusinessTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.004"
+  },
+  {
+    "name": "edu.whu.minispring.framework.InvocationContractTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.008"
+  },
+  {
+    "name": "edu.whu.minispring.framework.T09ProxyChainTest",
+    "tests": "9",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.017"
+  },
+  {
+    "name": "edu.whu.minispring.framework.T10ExceptionChainTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.006"
+  },
+  {
+    "name": "edu.whu.minispring.framework.T11ProxyBoundaryTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.007"
+  },
+  {
+    "name": "edu.whu.minispring.framework.T12MetricsTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.008"
+  },
+  {
+    "name": "edu.whu.minispring.framework.T13MetricsBoundaryTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.003"
+  }
+]

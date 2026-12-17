@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.012" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="l01StudentBorrowsFor14Days" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.0" />
+  <testcase name="rejectsReturnOfAvailableBook" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.003" />
+  <testcase name="l03RejectsRepeatLoan" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.001" />
+  <testcase name="l02TeacherBorrowsAnotherBookFor30Days" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.001" />
+  <testcase name="rejectsReturnOfMaintenanceBook" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.001" />
+  <testcase name="l04RejectsMaintenanceLoan" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.001" />
+  <testcase name="routerSelectsTheInjectedStrategy" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.0" />
+  <testcase name="l05ReturnAndReborrowSwitchesPolicyOnEveryRequest" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.002" />
+  <testcase name="templateUsesExtensionOnlyAfterStateCheck" classname="edu.whu.minispring.demo.library.BorrowRulesTest" time="0.001" />
+</testsuite>

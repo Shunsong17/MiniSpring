@@ -1,0 +1,68 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] minispring-project                                                 [pom]
+[INFO] minispring-core                                                    [jar]
+[INFO] demo-venue                                                         [jar]
+[INFO] demo-library                                                       [jar]
+[INFO] minispring-tests                                                   [jar]
+[INFO] 
+[INFO] ---------------< edu.whu.minispring:minispring-project >----------------
+[INFO] Building minispring-project 1.0-SNAPSHOT                           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ minispring-project ---
+[INFO] 
+[INFO] -----------------< edu.whu.minispring:minispring-core >-----------------
+[INFO] Building minispring-core 1.0-SNAPSHOT                              [2/5]
+[INFO]   from minispring-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ minispring-core ---
+[INFO] Deleting C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minispring-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\93078\Desktop\�γ�\���������������ģʽʵ��\����ҵ\MiniSpring-B\minispring-core\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minispring-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ minispring-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ minispring-core ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for minispring-project 1.0-SNAPSHOT:
+[INFO] 
+[INFO] minispring-project ................................. SUCCESS [ 17.985 s]
+[INFO] minispring-core .................................... FAILURE [08:00 min]
+[INFO] demo-venue ......................................... SKIPPED
+[INFO] demo-library ....................................... SKIPPED
+[INFO] minispring-tests ................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  08:19 min
+[INFO] Finished at: 2026-12-16T21:50:38+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-jar-plugin:3.4.2:jar (default-jar) on project minispring-core: Execution default-jar of goal org.apache.maven.plugins:maven-jar-plugin:3.4.2:jar failed: Plugin org.apache.maven.plugins:maven-jar-plugin:3.4.2 or one of its dependencies could not be resolved:
+[ERROR] 	Could not transfer artifact com.github.luben:zstd-jni:jar:1.5.5-11 from/to central (https://repo.maven.apache.org/maven2): Connection reset
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :minispring-core
