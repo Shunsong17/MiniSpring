@@ -2,7 +2,7 @@
 
 本分支提供 JDK 动态代理、方法拦截器链、Bean 获取统计装饰器和四模块 Maven 构建。业务源码来自组员 C 的 `feature/biz-C`，基线提交为 `d7a9108b06f8d36b643b9fcc37a11ec104d1c275`。
 
-**这是 B 的阶段交付。A 的正式容器尚未出现在已取得的仓库中，当前不提供 MiniApplicationContext 或 DefaultBeanFactory 实现。** T11 的真实容器注入，以及 T13 在正式容器内的递归统计，均保留为联调验收项。现有边界测试使用明确标注的测试替身。当前工程的成功构建不代表 T01—T18 已全部完成。
+**这是 B 的阶段交付。小组 `main` 已包含 A 的独立工程 `minispring-project`，其包路径为 `edu.course.minispring`。B 的四模块 reactor 使用 `edu.whu.minispring`，目前没有接入该容器，也未把 A 工程纳入本 reactor。** 因此，T11 的真实容器注入，以及 T13 在正式容器内的递归统计，仍保留为联调验收项。现有边界测试使用明确标注的测试替身。当前工程的成功构建不代表 T01—T18 已全部完成。
 
 ## 环境和构建
 

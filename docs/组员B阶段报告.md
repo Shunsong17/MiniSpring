@@ -2,13 +2,13 @@
 
 日期为 2026-12-16，账号为 xhf1234，工作分支为 feature/aop-B。职责依据为大作业任务书与《小组任务分工与实施计划》中 B-01 至 B-07。
 
-本地工程位于大作业目录的 MiniSpring-B。代码托管使用本人账号下从 C 上游创建的 fork，仓库为 https://github.com/xhf1234/MiniSpring ，交付分支为 https://github.com/xhf1234/MiniSpring/tree/feature/aop-B 。保留 C 的原始提交，不对其 Draft PR 执行合并。
+本地工程位于大作业目录的 MiniSpring-B。代码已发布到本人 fork 的 `feature/aop-B`，也已进入小组仓库 `Shunsong17/MiniSpring` 的 `feature/aop-B` 和 `main`。小组 `main` 集成提交为 `d8675f537e984cf0d7890646ff8a8befea11afc0`。保留 C 的原始提交与分支，不对 C 的 Draft PR 执行合并。
 
 ## 本阶段结论
 
 B 的代理、责任链、获取统计装饰器、四模块构建与阶段文档已具备独立验证结果。当前全量执行 48 项测试，包含 C 原有 17 项和 B 新增 31 项，0 失败、0 错误、0 跳过。具体命令与结果见 docs/evidence 和 TEST-MATRIX.md。
 
-**尚未接入 A 的正式 MiniApplicationContext 与 DefaultBeanFactory。T11、T12、T13 的正式容器链路以及 C 的 T14、T18 完整集成仍未验收。当前测试通过不代表全组 T01—T18 全部完成。**
+**小组 `main` 已包含 A 的独立工程 `minispring-project`，包路径为 `edu.course.minispring`。B 的四模块工程使用 `edu.whu.minispring`，尚未与该容器工程接线，也未把 A 工程纳入 B 的 Maven reactor。T11、T12、T13 的正式容器链路以及 C 的 T14、T18 完整集成仍未验收。当前测试通过不代表全组 T01—T18 全部完成。**
 
 ## 工作范围与完成状态
 

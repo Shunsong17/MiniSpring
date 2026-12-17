@@ -66,7 +66,7 @@ new TimerInterceptor(Consumer<String> trace, LongConsumer elapsedNanos);
 7. 失败的外部请求也需要经过统计边界。若 Context 有运行状态校验，安排在被统计的委托调用内部，避免在装饰器外提前抛错而遗漏失败计数。
 8. getBeanAccessStats 直接读取装饰器快照，register、start、close 和快照读取不进入计数。
 
-建议 A 保留任务书中的 `register(String, Class<?>, ScopeType)`、`start()`、`getBean(String)`、`getBean(Class<T>)`、`close()` 和 `getBeanAccessStats()`。Context、ScopeType 和 DefaultBeanFactory 尚未在本分支实现，不能据此宣称容器已经可用。
+建议 A 保留任务书中的 `register(String, Class<?>, ScopeType)`、`start()`、`getBean(String)`、`getBean(Class<T>)`、`close()` 和 `getBeanAccessStats()`。小组 `main` 中已有独立的 `minispring-project`，但其包路径为 `edu.course.minispring`，尚未接入本 B 工程的 `edu.whu.minispring` 模块。这里提出的 Context、ScopeType 和 DefaultBeanFactory 接线契约尚未在本 B reactor 中实现或联调，不能据此宣称 T11—T13 容器集成已经完成。
 
 ## 给 C 的正式模块迁移说明
 
