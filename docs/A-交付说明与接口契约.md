@@ -7,9 +7,9 @@
 
 | 路径 | 内容 |
 |---|---|
-| `minispring-project/pom.xml` | 父工程（release 21、JUnit 5.11.4、surefire 3.5.6）；**B 后续在此追加 demo 模块** |
-| `minispring-project/minispring-core/` | 35 个源文件：容器内核 + 4 个注解 + 异常体系 + 两个接缝 |
-| `minispring-project/minispring-tests/` | 21 个测试替身 + 5 个测试类（T01—T08、异常测试） |
+| `minispring-project/pom.xml` | 父工程（release 21、JUnit 5.11.4、surefire 3.5.6）；整合后含四个子模块 |
+| `minispring-project/minispring-core/` | 42 个源文件：容器内核 + 4 个注解 + 异常体系 + 两个接缝 + 已整合的 AOP/统计实现 |
+| `minispring-project/minispring-tests/` | A 的 21 个测试替身与 5 个测试类；整合后该模块共 19 个测试类、78 项测试 |
 | `minispring-project/.gitignore` | 忽略 `target/`、IDE 目录、日志 |
 | `docs/A-框架设计素材.docx` | 图 2、图 3、问题/计算/结构模型、框架三处模式、契约、测试证据 |
 | `docs/figures/*.png` | 两张图的 PNG（200 dpi），可直接插入总设计文档 |
@@ -20,8 +20,11 @@
 
 ```bash
 cd minispring-project
-mvn clean verify          # 构建 + 17 项测试
+mvn clean verify          # 构建 + 全部 78 项测试（A 责任范围 17 项）
 ```
+
+> 整合后默认的 `new MiniApplicationContext()` 已启用接口代理增强与获取统计；A 阶段的 17 项测试
+> 在默认装配下仍全部通过。完整结果见 `docs/整合说明与联调验收.md`。
 
 答辩现场演示（不需要 IDE、不需要 JUnit，直接跑一个 main）：
 
@@ -38,12 +41,14 @@ java "-Dstdout.encoding=UTF-8" -cp minispring-project/minispring-core/target/cla
 最小用法：
 
 ```java
-try (MiniApplicationContext ctx = new MiniApplicationContext()) {   // 默认不增强、不统计
+try (MiniApplicationContext ctx = new MiniApplicationContext()) {   // 默认已启用 AOP 与统计
     ctx.register("venueStore", VenueStore.class, ScopeType.SINGLETON);
+    ctx.register("emailNotice", EmailNoticeSender.class, ScopeType.SINGLETON);
     ctx.register("venueService", VenueService.class, ScopeType.SINGLETON);
     ctx.start();
-    VenueOperations service = ctx.getBean(VenueOperations.class);
+    VenueOperations service = ctx.getBean(VenueOperations.class);   // 拿到接口代理
     service.reserve("A-801", "教学楼201", "小林");
+    System.out.println(ctx.getBeanAccessStats().describe());
 }   // close() 自动逆序销毁
 ```
 
@@ -61,21 +66,30 @@ try (MiniApplicationContext ctx = new MiniApplicationContext()) {   // 默认不
 - 两个扩展接缝：`BeanEnhancer`（B 的代理）、`BeanFactoryDecorator`（B 的统计装饰器）
 - `BeanAccessStats`（不可变快照，构造时校验 `total = success + fail`）、`BeanAccessMetrics`
 
-**未实现（按分工属 B / C）**
+**已由 B / C 交付并在本次整合中接入（2026-12）**
 
-- JDK 动态代理、`@Monitored` 语义、日志与计时拦截器链（B）
-- `MetricsBeanFactory` 统计装饰器（B）
-- 场地登记、图书借阅、短信适配器、两套装配（C）
-- 选做：`@Component` 扫描、命令模式（本组不做）
+- JDK 动态代理、`@Monitored` 语义、日志与计时拦截器链（B）：`edu.course.minispring.aop`，
+  通过 `JdkProxyBeanEnhancer` 接入容器；T09—T13 的边界测试保持通过
+- `MetricsBeanFactory` 统计装饰器（B）：`edu.course.minispring.metrics`，接入 `BeanFactoryDecorator`；
+  默认上下文已装配
+- 场地登记、图书借阅、短信适配器、两套装配（C）：迁入同一 reactor，业务包名不变；T14—T17 保持通过，
+  另新增 T14/T18 的真实容器集成测试
+- 容器侧 `StateCheckedBeanFactory`：把状态校验放进被装饰链路，关闭后的失败请求也能计入统计
 
-## 4. 给成员 B 的接缝
+**仍未实现（选做，本组不做）**
+
+- `@Component` 自动扫描、命令模式
+
+## 4. 给成员 B 的接缝（整合后已按此落地）
+
+> 实际接入见 `docs/整合说明与联调验收.md` 第 4 节；下面的示例已改为最终的类名。
 
 ### 4.1 接入 AOP
 
 实现 `edu.course.minispring.spi.BeanEnhancer`，在构造容器时传入：
 
 ```java
-BeanEnhancer aop = new JdkProxyEnhancer();          // B 实现
+BeanEnhancer aop = new JdkProxyBeanEnhancer();          // 已整合的实现
 try (MiniApplicationContext ctx = new MiniApplicationContext(aop)) {
     ...
 }
@@ -86,14 +100,15 @@ try (MiniApplicationContext ctx = new MiniApplicationContext(aop)) {
 - `enhance(descriptor, target)` 返回 `target` 表示不增强，返回代理表示增强；容器不关心你用哪种代理。
 - 容器**无论是否增强都保存目标对象**用于 `@Destroy`；销毁回调不会打到代理上。
 - 不要在这里创建对象或注入依赖——`target` 已完成注入与 `@Init`。
-- 若类实现了接口却按实现类请求，容器会抛 `BeanTypeMismatchException`（已有测试覆盖 T11 的场景，B 补断言即可）。
+- 若类实现了接口却按实现类请求，容器会抛 `BeanTypeMismatchException`（整合后由
+  `ContainerAopMetricsIntegrationTest` 与 `VenueContainerIntegrationTest` 在真实容器上断言）。
 - `descriptor.implementationClass()` 与 `target.getClass()` 可用于读取 `@Monitored` 与接口列表。
 
 ### 4.2 接入访问统计
 
 ```java
 try (MiniApplicationContext ctx =
-             new MiniApplicationContext(aop, MetricsBeanFactory::new)) {   // B 实现构造器 (BeanFactory delegate)
+             new MiniApplicationContext(aop, MetricsBeanFactory::new)) {   // 已整合的统计装饰器
     ctx.start();
     ...
     BeanAccessStats stats = ctx.getBeanAccessStats();   // 由装饰器提供
@@ -145,8 +160,9 @@ edu.course.minispring
 ├── scope/                        Scope · SingletonScope · PrototypeScope
 ├── lifecycle/                    LifecycleManager
 ├── spi/                          BeanDescriptor · BeanEnhancer · NoopBeanEnhancer
-├── metrics/                      BeanAccessStats · BeanAccessMetrics
-└── exception/                    11 个明确异常
+├── aop/                          ProxyFactory · LogInterceptor · TimerInterceptor · JdkProxyBeanEnhancer
+├── metrics/                      MetricsBeanFactory · BeanAccessStats · BeanAccessMetrics
+└── exception/                    13 个明确异常
 ```
 
 ## 8. 提交约定

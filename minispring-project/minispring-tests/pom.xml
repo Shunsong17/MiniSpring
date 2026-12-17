@@ -12,13 +12,25 @@
 
     <artifactId>minispring-tests</artifactId>
     <name>MiniSpring Tests</name>
-    <description>独立测试 Bean、故障场景与框架单元测试（T01—T08 及异常测试）</description>
+    <description>框架单元测试（T01—T13）、业务单元测试（T14—T17）、真实容器集成测试（T14/T18）与异常测试</description>
 
     <dependencies>
         <dependency>
             <groupId>edu.course</groupId>
             <artifactId>minispring-core</artifactId>
             <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>edu.course</groupId>
+            <artifactId>demo-venue</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>edu.course</groupId>
+            <artifactId>demo-library</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

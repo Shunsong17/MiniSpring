@@ -1,5 +1,9 @@
 # MiniSpring 组员 B 阶段报告
 
+> **整合后状态（2026-12-18）**：B 的代理、拦截器与统计装饰器已并入 `minispring-project/`，
+> 包命名为 `edu.course.minispring.aop` 与 `.metrics`；“尚未接入 A 容器”的阶段结论已不适用。
+> 最新集成结果见 [`整合说明与联调验收.md`](整合说明与联调验收.md)。
+
 日期为 2026-12-16，账号为 xhf1234，工作分支为 feature/aop-B。职责依据为大作业任务书与《小组任务分工与实施计划》中 B-01 至 B-07。
 
 本地工程位于大作业目录的 MiniSpring-B。代码已发布到本人 fork 的 `feature/aop-B`，也已进入小组仓库 `Shunsong17/MiniSpring` 的 `feature/aop-B` 和 `main`。小组 `main` 集成提交为 `d8675f537e984cf0d7890646ff8a8befea11afc0`。保留 C 的原始提交与分支，不对 C 的 Draft PR 执行合并。

@@ -5,10 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <!--
-        MiniSpring 综合大作业父工程。
-        责任：成员 B（B-05）负责最终定稿；成员 A 提供可构建的初始版本，仅聚合
-        minispring-core 与 minispring-tests，便于先验证框架内核。
-        TODO(B)：待 C 建立 demo-venue / demo-library 后，在此追加 <module>。
+        MiniSpring 综合大作业父工程：四模块 reactor。
+        minispring-core 是容器与 AOP 内核；demo-venue / demo-library 只依赖 core；
+        minispring-tests 依赖三者，承载框架单元测试、业务单元测试与真实容器集成测试。
     -->
     <groupId>edu.course</groupId>
     <artifactId>minispring-project</artifactId>
@@ -19,6 +18,8 @@
 
     <modules>
         <module>minispring-core</module>
+        <module>demo-venue</module>
+        <module>demo-library</module>
         <module>minispring-tests</module>
     </modules>
 
@@ -60,6 +61,10 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${surefire.version}</version>
+                    <configuration>
+                        <!-- 允许 -Dtest=某类 在未包含该测试的上游模块中跳过，而不是构建失败 -->
+                        <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>

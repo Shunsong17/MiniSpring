@@ -1,5 +1,6 @@
 package edu.course.minispring;
 
+import edu.course.minispring.aop.JdkProxyBeanEnhancer;
 import edu.course.minispring.beans.BeanDefinition;
 import edu.course.minispring.beans.ContainerState;
 import edu.course.minispring.beans.DefaultBeanDefinitionRegistry;
@@ -11,6 +12,7 @@ import edu.course.minispring.factory.DefaultBeanFactory;
 import edu.course.minispring.lifecycle.LifecycleManager;
 import edu.course.minispring.metrics.BeanAccessMetrics;
 import edu.course.minispring.metrics.BeanAccessStats;
+import edu.course.minispring.metrics.MetricsBeanFactory;
 import edu.course.minispring.spi.BeanEnhancer;
 import edu.course.minispring.spi.NoopBeanEnhancer;
 
@@ -47,14 +49,23 @@ public final class MiniApplicationContext implements AutoCloseable {
     private DefaultBeanFactory defaultFactory;
     private BeanFactory beanFactory;
 
-    /** 默认装配：不做 AOP 增强，不做统计装饰。 */
+    /**
+     * 默认装配：接口代理增强 + Bean 获取统计。
+     *
+     * <p>这两项是任务书要求的框架能力，所以默认上下文即可直接使用：
+     * 标注 {@code @Monitored} 的 Bean 会被包装为 JDK 代理，对外 {@code getBean}
+     * 经过 {@link MetricsBeanFactory} 统计。需要关闭其中之一时使用完整构造器传入恒等实现。</p>
+     */
     public MiniApplicationContext() {
-        this(NoopBeanEnhancer.INSTANCE, BeanFactoryDecorator.identity());
+        this(new JdkProxyBeanEnhancer(), MetricsBeanFactory::new);
     }
 
-    /** 仅装配增强器（成员 B 的 JDK 代理）：用于验证代理与拦截器链路。 */
+    /**
+     * 仅替换对象增强器（例如注入带轨迹回调的 {@code JdkProxyBeanEnhancer} 做断言），
+     * 统计装饰保持默认开启。
+     */
     public MiniApplicationContext(BeanEnhancer enhancer) {
-        this(enhancer, BeanFactoryDecorator.identity());
+        this(enhancer, MetricsBeanFactory::new);
     }
 
     /**
@@ -104,7 +115,7 @@ public final class MiniApplicationContext implements AutoCloseable {
         }
         requireState(ContainerState.NEW, "start");
         DefaultBeanFactory factory = new DefaultBeanFactory(registry, enhancer, lifecycle);
-        BeanFactory decorated = decorator.decorate(factory);
+        BeanFactory decorated = decorator.decorate(new StateCheckedBeanFactory(factory));
         if (decorated == null) {
             throw new MiniSpringException("BeanFactoryDecorator 返回了 null；不需要装饰时应返回 delegate 本身。");
         }
@@ -119,22 +130,23 @@ public final class MiniApplicationContext implements AutoCloseable {
 
     /** 按名称获取对外对象；请求经装饰器链路。 */
     public Object getBean(String name) {
-        return runningFactory().getBean(name);
+        return requireFactory().getBean(name);
     }
 
     /** 按类型获取唯一 Bean 的对外对象；请求经装饰器链路。 */
     public <T> T getBean(Class<T> requiredType) {
-        return runningFactory().getBean(requiredType);
+        return requireFactory().getBean(requiredType);
     }
 
     /**
      * 返回访问统计快照（任务书 4.5）。
      *
      * <p>统计能力由装饰器提供：未装配 MetricsBeanFactory 时返回零值快照，
-     * 而不是报错——这让“不用统计”的配置依然是一个合法容器。</p>
+     * 而不是报错——这让“不用统计”的配置依然是一个合法容器。读取快照不计入统计；
+     * 关闭后仍可读取最后一次快照，便于核对失败请求。</p>
      */
     public BeanAccessStats getBeanAccessStats() {
-        BeanFactory factory = runningFactory();
+        BeanFactory factory = beanFactory;
         if (factory instanceof BeanAccessMetrics metrics) {
             return metrics.snapshot();
         }
@@ -161,7 +173,9 @@ public final class MiniApplicationContext implements AutoCloseable {
             }
         } finally {
             state = ContainerState.CLOSED;
-            beanFactory = null;
+            // 保留被装饰的获取链路而不是置空：关闭后的 getBean 失败也会经过统计装饰器，
+            // 这样 total = successful + failed 始终成立（成员 B 的接入约定 #7）。
+            // 单例引用已由 destroySingletons() 释放，容器不会继续持有业务对象。
             defaultFactory = null;
         }
     }
@@ -188,13 +202,48 @@ public final class MiniApplicationContext implements AutoCloseable {
         return lifecycle.initializedCount();
     }
 
-    private BeanFactory runningFactory() {
+    private BeanFactory requireFactory() {
         BeanFactory factory = beanFactory;
         if (factory == null) {
             throw new ContainerStateException("容器当前状态为 " + state.description()
                     + "，不能获取 Bean。请先调用 start()；若已 close()，容器不再接受任何请求。");
         }
         return factory;
+    }
+
+    /**
+     * 把运行状态校验放进被装饰的获取链路。
+     *
+     * <p>如果状态校验留在装饰器之外（例如 Context 先判断状态再调用装饰器），
+     * 关闭后的失败请求就永远不会被计数。放在这里，装饰器仍能观察并记录失败，
+     * 同时 DefaultBeanFactory 不需要知道容器状态。</p>
+     */
+    private final class StateCheckedBeanFactory implements BeanFactory {
+
+        private final BeanFactory delegate;
+
+        private StateCheckedBeanFactory(BeanFactory delegate) {
+            this.delegate = delegate;
+        }
+
+        @Override
+        public Object getBean(String name) {
+            requireRunning();
+            return delegate.getBean(name);
+        }
+
+        @Override
+        public <T> T getBean(Class<T> requiredType) {
+            requireRunning();
+            return delegate.getBean(requiredType);
+        }
+
+        private void requireRunning() {
+            if (state != ContainerState.RUNNING) {
+                throw new ContainerStateException("容器当前状态为 " + state.description()
+                        + "，不能获取 Bean。请先调用 start()；若已 close()，容器不再接受任何请求。");
+            }
+        }
     }
 
     private void requireState(ContainerState expected, String action) {

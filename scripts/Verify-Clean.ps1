@@ -5,7 +5,7 @@ param(
     [ValidateRange(1, 5)][int]$Attempts = 2
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+$root = Join-Path (Split-Path -Parent $PSScriptRoot) 'minispring-project'
 $cache = [System.IO.Path]::GetFullPath($CacheDirectory)
 $evidence = [System.IO.Path]::GetFullPath($EvidenceDirectory)
 $cacheHasFiles = (Test-Path -LiteralPath $cache) -and (Get-ChildItem -LiteralPath $cache -Force | Select-Object -First 1)
