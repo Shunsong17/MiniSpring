@@ -160,7 +160,7 @@ mvn -pl minispring-tests -am "-Dtest=ContainerAopMetricsIntegrationTest,VenueCon
 - **作用域**：singleton 缓存最终对外对象（增强后为同一代理）；prototype 每次创建新对象并初始化，容器不销毁。
 - **生命周期**：`@Init` / `@Destroy` 必须 public、无参、void；销毁按初始化完成顺序逆序执行；某个销毁失败后继续清理其余单例并汇总异常；成功初始化的 singleton 目标最多销毁一次。
 - **AOP**：`@Monitored` 标在实现类的 public 方法上；`ProxyFactory` 通过接口方法反查实现方法并固定安装日志（外）+ 计时（内）两层拦截器；未标记方法与 `Object` 方法不增强；无接口却需增强时报告清晰异常。
-- **统计**：`getBeanAccessStats()` 只统计对外的 `getBean`（按名称和按类型各一次）；内部依赖递归走未装饰工厂，不计数；读取快照不计；失败请求也计数（包括关闭后的请求）；快照不可变且满足 `total = successful + failed`。
+- **统计**：`getBeanAccessStats()` 只统计对外的 `getBean`（按名称和按类型各一次）；内部依赖递归走未装饰工厂，不计数；读取快照不计；`start()` 后的失败请求也计数（包括关闭后的请求；启动前获取链路尚未建立，该阶段的失败不计入，返回零值快照）；快照不可变且满足 `total = successful + failed`。
 
 ## 已知限制
 

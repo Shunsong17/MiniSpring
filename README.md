@@ -35,11 +35,13 @@ Windows 下若中文输出乱码，只执行 `chcp 65001` 不够；按
 本次整合把三条交付线合并为一个可构建工程：
 
 - A：`edu.course.minispring` 容器内核、T01—T08、异常测试、图 2 / 图 3；
-- B：`edu.whu.minispring.aop` 代理与拦截器、`edu.whu.minispring.beans` 统计装饰器、T09—T13；
+- B：代理与拦截器、统计装饰器（整合后位于 `edu.course.minispring.aop` / `.metrics`）、T09—T13；
 - C：场地登记与图书借阅业务、T14—T17、短信适配。
 
 B 的 AOP 与统计通过 A 预留的 `BeanEnhancer` / `BeanFactoryDecorator` 接缝接入容器，
 C 的业务模块与测试迁入同一 reactor；原 B 阶段 reactor 与 C 的 `MemberC-standalone`
 已合并进 `minispring-project/` 并从工作树移除，历史版本仍保留在 git 提交中
 （C 原始基线为 `d7a9108`）。整合细节、接口变化与逐项验收结果见
-[docs/整合说明与联调验收.md](docs/整合说明与联调验收.md)。
+[docs/整合说明与联调验收.md](docs/整合说明与联调验收.md)。答辩问答见
+[docs/答辩问答库.md](docs/答辩问答库.md)，现场演示脚本见
+[docs/答辩演示与设计模式讲解.md](docs/答辩演示与设计模式讲解.md)。
