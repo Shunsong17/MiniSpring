@@ -26,6 +26,10 @@ mvn clean verify
 当前真实结果：`Tests run: 78, Failures: 0, Errors: 0, Skipped: 0`，`BUILD SUCCESS`。
 其中 65 项来自三位成员的原有测试，13 项是整合后新增的真实容器集成测试（T11—T14、T18）。
 
+Windows 下若中文输出乱码，只执行 `chcp 65001` 不够；按
+[minispring-project/README.md](minispring-project/README.md) 的“Windows 控制台中文”一节设置
+`MAVEN_OPTS` 与 `-DargLine`，演示命令同时保留 `-Dstdout.encoding` / `-Dstderr.encoding`。
+
 ## 整合说明
 
 本次整合把三条交付线合并为一个可构建工程：

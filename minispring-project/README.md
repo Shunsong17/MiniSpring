@@ -60,6 +60,26 @@ mvn -o clean verify              # 离线（依赖已缓存时）
 > 本仓库在 JDK 25 + Maven 3.9.16 下实际执行上述命令通过；因 `release=21`，产出字节码版本为 21，
 > 与任务书要求的 JDK 21 目标一致。CI 工作流 `.github/workflows/verify.yml` 在 Temurin 21 上执行同一命令。
 
+### Windows 控制台中文
+
+`chcp 65001` 只切换控制台代码页，不会自动改变 Java / Maven 的输出编码，只执行它仍可能乱码。
+PowerShell 5.1 下建议整套命令这样写（`-o` 可去掉）：
+
+```powershell
+chcp 65001
+$env:MAVEN_OPTS = '-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8'
+mvn -o clean verify "-DargLine=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+```
+
+- 最后的 `-DargLine=...` 必须作为**一个带引号的参数**传入；它让 Surefire 子进程（中文测试显示名）
+  也按 UTF-8 输出。实测这样能看到 `Tests run: 3, ... -- in T01—T03 注册、获取与作用域语义`，总数为 78。
+- cmd.exe 的写法：`chcp 65001`，`set "MAVEN_OPTS=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"`，
+  再运行上面的 `mvn`（`-DargLine` 参数保持不变）。
+- 如果在 PowerShell 里把输出接给 `Select-String` / `Tee-Object` 等管道，再执行
+  `[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)`，否则 PowerShell 仍可能按旧代码页解码。
+- 在 IntelliJ 的运行控制台里 `chcp` 不生效：请在终端运行，或把 IDE 的控制台/文件编码设为 UTF-8。
+- 拿不准结果时，以 `minispring-tests/target/surefire-reports/TEST-*.xml` 为准（XML 自带 UTF-8 声明）。
+
 ## 运行演示（面向验收）
 
 先打包一次（跳过测试以节省时间）：
@@ -69,21 +89,25 @@ cd minispring-project
 mvn -q -DskipTests package
 ```
 
-Windows 用分号分隔 classpath；Linux / macOS 把 `;` 换成 `:`。若控制台中文乱码，先执行 `chcp 65001`。
+Windows 用分号分隔 classpath；Linux / macOS 把 `;` 换成 `:`。控制台编码按上一节执行；下面命令已带
+`-Dstdout.encoding` 与 `-Dstderr.encoding`。漏掉后者时，拦截器日志行（`信息: log-enter`）仍可能乱码。
 
 ```powershell
 # 场地登记：注册 → 启动 → 通过 VenueOperations 调用 → 打印回执、存储、通知与统计
-java -cp "minispring-core/target/classes;demo-venue/target/classes" `
+java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp "minispring-core/target/classes;demo-venue/target/classes" `
      edu.whu.minispring.demo.venue.VenueDemoMain
 
 # 图书借阅（模拟邮件渠道）
-java -cp "minispring-core/target/classes;demo-library/target/classes" `
+java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp "minispring-core/target/classes;demo-library/target/classes" `
      edu.whu.minispring.demo.library.LibraryDemoMain email
 
 # 图书借阅（短信适配器渠道）：只替换注册的通知实现，工作流与监听器不变
-java -cp "minispring-core/target/classes;demo-library/target/classes" `
+java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp "minispring-core/target/classes;demo-library/target/classes" `
      edu.whu.minispring.demo.library.LibraryDemoMain sms
 ```
+
+若在 PowerShell 中通过 `|` 管道查看输出，请先执行
+`[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)`；直接运行最稳妥。
 
 演示中可直接观察：`start()` 后已初始化单例数为 0（按需创建）；对外类型是 `jdk.proxy…$Proxy…`；
 `@Qualifier("emailNotice")` 选中邮件通知、校园通知保持为空；`@Monitored` 方法经过日志与计时拦截器；
