@@ -1,0 +1,22 @@
+MiniSpring 场地登记演示（A 容器 + B 代理 + C 业务）
+========================================================
+1) 已注册定义: [BeanDefinition[name=venueStore, implementationClass=class edu.whu.minispring.demo.venue.VenueStore, scope=SINGLETON], BeanDefinition[name=emailNotice, implementationClass=class edu.whu.minispring.demo.venue.EmailNoticeSender, scope=SINGLETON], BeanDefinition[name=campusNotice, implementationClass=class edu.whu.minispring.demo.venue.CampusNoticeSender, scope=SINGLETON], BeanDefinition[name=venueService, implementationClass=class edu.whu.minispring.demo.venue.VenueService, scope=SINGLETON]]
+   start() 后已初始化单例数: 0（注册只存定义，启动不预创建）
+2) 对外对象类型: jdk.proxy2.$Proxy4（JDK 接口代理）
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-enter
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-start
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-end
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-exit
+3) reserve("A-801", "教学楼 201", "小林") 回执: 场地已登记:A-801:教学楼 201
+   getRegisteredCount(): 1
+4) 存储记录: [A-801:教学楼 201]
+   邮件通知: [Notice[recipient=小林, message=场地已登记:A-801:教学楼 201]]
+   校园通知: []（已注册但未被 @Qualifier("emailNotice") 选中）
+5) 统计快照: totalRequests=4, successfulRequests=4, failedRequests=0
+6) 按实现类请求已代理 Bean: BeanTypeMismatchException
+   Bean 'venueService' 对外对象是 jdk.proxy2.$Proxy4，不是请求的类型 edu.whu.minispring.demo.venue.VenueService。若该 Bean 被 AOP 增强，请按其业务接口类型请求，而不是实现类（JDK 动态代理只实现接口）。
+7) 统计快照（含一次失败）: totalRequests=5, successfulRequests=4, failedRequests=1

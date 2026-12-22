@@ -1,0 +1,8 @@
+﻿Started=2026-12-23T01:01:04.8294921+08:00
+SourceCommit=f54470f36a50d18e77dbba1b6c144589dd32836d
+WorkingTree= M scripts/Verify-Clean.ps1
+?? docs/evidence/b-final-20261223/
+
+CacheInitiallyEmpty=True
+ResumeCache=False
+mvn -B -ntp -Dmaven.repo.local=D:\Codex\work\minispring-b-m2-20261223-final -Dmaven.wagon.http.retryHandler.count=3 -DargLine=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 clean verify

@@ -1,0 +1,135 @@
+﻿[
+    {
+        "Class":  "edu.course.minispring.tests.aop.InvocationContractTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.aop.T09ProxyChainTest",
+        "Tests":  9,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.aop.T10ExceptionChainTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.aop.T11ProxyBoundaryTest",
+        "Tests":  4,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.aop.T12MetricsTest",
+        "Tests":  5,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.aop.T13MetricsBoundaryTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.CircularDependencyTest",
+        "Tests":  1,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.ContainerBasicsTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.ContainerFailureTest",
+        "Tests":  5,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.DependencyInjectionTest",
+        "Tests":  5,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.integration.ContainerAopMetricsIntegrationTest",
+        "Tests":  8,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.course.minispring.tests.LifecycleTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.BorrowEventTest",
+        "Tests":  2,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.BorrowRulesTest",
+        "Tests":  9,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.BusinessAopCompatibilityTest",
+        "Tests":  4,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.LibraryContainerIntegrationTest",
+        "Tests":  2,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.library.SmsNoticeAdapterTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.venue.VenueBusinessTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    },
+    {
+        "Class":  "edu.whu.minispring.demo.venue.VenueContainerIntegrationTest",
+        "Tests":  3,
+        "Failures":  0,
+        "Errors":  0,
+        "Skipped":  0
+    }
+]

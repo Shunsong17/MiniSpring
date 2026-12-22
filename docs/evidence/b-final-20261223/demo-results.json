@@ -1,0 +1,63 @@
+[
+  {
+    "demo": "venue",
+    "command": [
+      "java",
+      "-Dstdout.encoding=UTF-8",
+      "-Dstderr.encoding=UTF-8",
+      "-cp",
+      "minispring-core/target/classes;demo-venue/target/classes",
+      "edu.whu.minispring.demo.venue.VenueDemoMain"
+    ],
+    "exitCode": 0,
+    "markers": [
+      "场地已登记:A-801:教学楼 201",
+      "getRegisteredCount(): 1",
+      "totalRequests=5, successfulRequests=4, failedRequests=1"
+    ],
+    "missing": [],
+    "log": "venue.log"
+  },
+  {
+    "demo": "library-email",
+    "command": [
+      "java",
+      "-Dstdout.encoding=UTF-8",
+      "-Dstderr.encoding=UTF-8",
+      "-cp",
+      "minispring-core/target/classes;demo-library/target/classes",
+      "edu.whu.minispring.demo.library.LibraryDemoMain",
+      "email"
+    ],
+    "exitCode": 0,
+    "markers": [
+      "days=14",
+      "days=30",
+      "拒借后记录数: 2",
+      "邮件通知:"
+    ],
+    "missing": [],
+    "log": "library-email.log"
+  },
+  {
+    "demo": "library-sms",
+    "command": [
+      "java",
+      "-Dstdout.encoding=UTF-8",
+      "-Dstderr.encoding=UTF-8",
+      "-cp",
+      "minispring-core/target/classes;demo-library/target/classes",
+      "edu.whu.minispring.demo.library.LibraryDemoMain",
+      "sms"
+    ],
+    "exitCode": 0,
+    "markers": [
+      "days=14",
+      "days=30",
+      "拒借后记录数: 2",
+      "短信网关调用:"
+    ],
+    "missing": [],
+    "log": "library-sms.log"
+  }
+]

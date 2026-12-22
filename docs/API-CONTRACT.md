@@ -1,96 +1,96 @@
-# A B C 接口契约与接入说明
+# A B C 正式接口与集成契约
 
-> **整合后状态（2026-12-18）**：本文件保留为 B 阶段的接口提出记录，其 8 条接入约定已被 A 的容器
-> 按约定实现并接入 `minispring-project/`，默认上下文启用 AOP 与统计。逐条落点、包名变化与真实容器
-> 测试结果见 [`整合说明与联调验收.md`](整合说明与联调验收.md)。下文“仍需组内对齐 / 未接入正式容器”
-> 的表述属于阶段记录。
+本文描述小组 main 提交 f54470f 的当前接口，替代 B 独立阶段的接入提案。正式 Maven 根目录为 `minispring-project/`。内核统一为 `edu.course.minispring`，C 业务包保留 `edu.whu.minispring.demo.*`。
 
-本文件随 B 阶段工程提出。包名沿用 C 的 `edu.whu.minispring`。已实现的 B 接口可直接编译使用，涉及 A 的容器接口仍需组内对齐，本文不代表 A 已签认。
+## 公开接口
 
-## 本分支已实现的接口
+MiniApplicationContext 实现 AutoCloseable，签名摘要如下。完整声明和校验以源码为准。
 
 ```java
-package edu.whu.minispring.beans;
-
-public interface BeanFactory {
-    Object getBean(String name);
-    <T> T getBean(Class<T> type);
-}
-
-public record BeanAccessStats(
-    long totalRequests,
-    long successfulRequests,
-    long failedRequests
-) {}
-
-// MetricsBeanFactory implements BeanFactory
-new MetricsBeanFactory(BeanFactory delegate);
+void register(String name, Class<?> implementationClass, ScopeType scope);
+void register(String name, Class<?> implementationClass);
+void start();
+Object getBean(String name);
+<T> T getBean(Class<T> requiredType);
 BeanAccessStats getBeanAccessStats();
+void close();
 ```
 
-```java
-package edu.whu.minispring.aop;
+ScopeType 提供 SINGLETON 与 PROTOTYPE。注册仅在 NEW，启动建立装配链，第一次获取才创建对象。按类型以注册实现类筛选唯一候选，再检查最终对象能否赋值。只在 RUNNING 时获取成功，关闭幂等。
 
+```java
+// edu.course.minispring.factory
+public interface BeanFactory {
+    Object getBean(String name);
+    <T> T getBean(Class<T> requiredType);
+}
+
+// edu.course.minispring.metrics
+public record BeanAccessStats(long totalRequests,
+                              long successfulRequests,
+                              long failedRequests) {}
+```
+
+实际 BeanAccessStats 校验非负和 total = successful + failed，并提供 empty()、describe()。MetricsBeanFactory 实现 BeanFactory、BeanAccessMetrics，构造参数为真实委托，snapshot() 和 getBeanAccessStats() 返回不可变快照。
+
+## AOP 接口
+
+下面的类型位于 `edu.course.minispring.aop`，按所属类型展示方法摘要。
+
+```java
 // ProxyFactory
 new ProxyFactory();
 new ProxyFactory(Consumer<String> trace);
 Object createProxy(Object target);
 <T> T requireType(Object exposedBean, Class<T> requestedType);
 
-// Each call owns one MethodInvocation
+// MethodInvocation
 new MethodInvocation(Object target, Method implementationMethod,
                      Object[] arguments, List<MethodInterceptor> interceptors);
 Object proceed() throws Throwable;
 
-@FunctionalInterface
 public interface MethodInterceptor {
     Object invoke(MethodInvocation invocation) throws Throwable;
 }
 
 new LogInterceptor(Consumer<String> trace);
 new TimerInterceptor(Consumer<String> trace, LongConsumer elapsedNanos);
+new JdkProxyBeanEnhancer();
+new JdkProxyBeanEnhancer(Consumer<String> trace);
+new JdkProxyBeanEnhancer(ProxyFactory proxyFactory);
 ```
 
-示例中的构造器与方法按所属类展示。完整声明见 core 源码。日志在外，计时在内。ProxyFactory 固定安装这两个拦截器。MethodInvocation 可以通过构造参数加入额外测试拦截器，用来验证责任链的推进机制。
+ProxyFactory 固定安装日志和计时，日志在外层。MethodInvocation 可传入额外拦截器列表验证扩展，当前 ProxyFactory 没有公开动态追加链配置。JdkProxyBeanEnhancer 实现 A 的 spi.BeanEnhancer，把对象创建流程接入代理。
 
-| 注解包 `edu.whu.minispring.annotation` | 保留策略 | 目标 | 当前使用情况 |
-|---|---|---|---|
-| Monitored | RUNTIME | METHOD | 两业务的指定实现方法及代理测试 |
-| Qualifier | RUNTIME | PARAMETER | VenueService 的通知参数，值为 emailNotice |
-| Init | RUNTIME | METHOD | 注解定义，等待 A 的生命周期实现 |
-| Destroy | RUNTIME | METHOD | 注解定义，等待 A 的生命周期实现 |
-
-## 给 A 的容器接入约定
-
-1. `DefaultBeanFactory implements BeanFactory` 保留注册定义查找、按类型候选解析、构造器注入、循环依赖、作用域和生命周期的实际逻辑。B 未新增同名空壳工厂。
-2. 创建目标对象并完成依赖注入、初始化以后，调用一次 `proxyFactory.createProxy(rawTarget)`。singleton 分别保存原始目标和最终对外对象，后者缓存并用于后续获取及接口注入。
-3. 构造器内部依赖解析直接进入未装饰的工厂或其内部解析方法。不得回调 Context 或 MetricsBeanFactory，否则会把内部查找误计为外部请求。
-4. 对外 Context 的两个 getBean 入口各只调用一次 MetricsBeanFactory 对应重载。不得让按类型重载再调用 Context 的按名称重载。
-5. 按实现类请求代理和构造器参数赋值，使用 `requireType(exposedBean, requestedType)`。按类型候选选择仍基于 BeanDefinition 的原始实现类，不能仅通过代理运行时类型筛选。
-6. 创建失败不缓存失败对象，清理创建路径。关闭时销毁原始 singleton 目标，不能在代理上查找 Destroy 方法。
-7. 失败的外部请求也需要经过统计边界。若 Context 有运行状态校验，安排在被统计的委托调用内部，避免在装饰器外提前抛错而遗漏失败计数。
-8. getBeanAccessStats 直接读取装饰器快照，register、start、close 和快照读取不进入计数。
-
-建议 A 保留任务书中的 `register(String, Class<?>, ScopeType)`、`start()`、`getBean(String)`、`getBean(Class<T>)`、`close()` 和 `getBeanAccessStats()`。小组 `main` 中已有独立的 `minispring-project`，但其包路径为 `edu.course.minispring`，尚未接入本 B 工程的 `edu.whu.minispring` 模块。这里提出的 Context、ScopeType 和 DefaultBeanFactory 接线契约尚未在本 B reactor 中实现或联调，不能据此宣称 T11—T13 容器集成已经完成。
-
-## 给 C 的正式模块迁移说明
-
-根工程已经复制 C 原始 `src` 树到标准四模块布局。`MemberC-standalone` 不变，作为原始基线保留。正式模块仅添加两处 Monitored 标注及场地通知参数的 Qualifier，不修改借阅工作流、监听器、短信客户端或业务测试。
-
-- 场地装配注册 VenueStore、校园通知、名称为 emailNotice 的邮件通知和 VenueService。经 VenueOperations 调用 reserve。
-- 图书装配注册目录、存储器、两种策略、策略路由、具体工作流、服务、发布器和两种监听器。业务对象 Book 与 BorrowRequest 保持普通领域对象。
-- 邮件和短信两套配置仍由 C 完成。短信版注册 LegacySmsClient 和 SmsNoticeAdapter，并让 NoticeListener 获得对应 NoticeSender。
-- `BusinessAopCompatibilityTest` 已使用 C 的真实服务做手动装配兼容性验证。它不能替代真实 Context 的 T14 或 T18。
-
-## 联调后必须执行的验收
-
-| 编号 | 真实容器输入 | 必须断言 |
+| 注解 | 元数据 | 语义 |
 |---|---|---|
-| T11 | 注册受监控 Service 和依赖其接口的 Client，启动后只获取 Client | 依赖是 JDK 代理，调用经两层拦截器，目标一次 |
-| T11 错误分支 | 按 Service 实现类请求该 Bean | 可读类型错误，提示业务接口 |
-| T12 | 按名称成功、按类型成功、缺失名称失败 | 快照为 3、2、1，异常原样传播 |
-| T13 | 第一次获取带递归依赖的 Client | 即使内部创建多个 Bean，对外统计仍为 1、1、0 |
-| T13 身份 | 多次获取 singleton 和 prototype，调用业务方法 | singleton 对外代理引用相同，prototype 不同，业务调用不增加获取计数 |
-| T14 与 T18 | 正式 Context 装配两业务与短信渠道 | 原业务断言及 AOP 轨迹均通过，无 core 业务依赖 |
+| annotation.Monitored | RUNTIME、METHOD | 匹配实现类 public 实例方法，接口单独标注不增强 |
+| annotation.Qualifier | RUNTIME、PARAMETER | 构造器参数按指定名称选依赖并检查类型 |
+| annotation.Init | RUNTIME、METHOD | public 无参 void 初始化方法 |
+| annotation.Destroy | RUNTIME、METHOD | public 无参 void 单例目标清理方法 |
 
-完成这些测试后再更新阶段报告的验收状态，不把当前替身测试改名后作为真实容器测试结果。
+## 默认装配与八条约定
+
+new MiniApplicationContext() 默认启用 JdkProxyBeanEnhancer 和 MetricsBeanFactory::new。完整构造器可传入 NoopBeanEnhancer.INSTANCE、BeanFactoryDecorator.identity() 显式关闭能力。无统计装饰器时返回零快照。
+
+| 接入约定 | 当前落点 |
+|---|---|
+| 工厂保留定义查找、创建和解析 | DefaultBeanFactory 实现 BeanFactory，B 只组合包装 |
+| 初始化后增强，区分目标与对外对象 | BeanEnhancer、SingletonScope、LifecycleManager 协作 |
+| 内部依赖不回调外层 Context | DefaultBeanFactory 递归到自身 |
+| 两个公开 getBean 各委托一次 | Context 直接调用装饰后的相应重载 |
+| 代理赋值必须满足请求接口 | 工厂抛 BeanTypeMismatchException 并提示接口，手动使用可调用 requireType |
+| 失败不缓存最终对象，关闭销毁目标 | 创建路径 finally 复位，生命周期保存目标；初始化后增强失败仍清理目标 |
+| 运行后失败经过统计 | StateCheckedBeanFactory 位于 MetricsBeanFactory 内部，关闭后失败也计数 |
+| 非获取动作不计数 | register/start/close/读快照和业务调用不改变获取统计 |
+
+启动前链尚未建立，Context 直接拒绝获取，不计数。启动后缺失、歧义、类型错误和关闭后失败均计数。统计口径是公开获取请求，与业务执行次数、内部创建对象数分开。
+
+## C 的正式装配
+
+- 场地注册存储器、校园通知、名称为 emailNotice 的邮件通知和服务，通过 VenueOperations 获取，构造器参数以 Qualifier 选择邮件。
+- 图书注册目录、记录存储器、策略、路由、工作流、服务、发布器与监听器，监听器在装配入口显式订阅。
+- 邮件版选择 EmailNoticeSender，短信版选择 LegacySmsClient 和 SmsNoticeAdapter，注入 NoticeListener，工作流和监听器主体保持不变。
+- Book、BorrowRequest、BorrowRecord 为领域数据，可以直接 new。
+
+VenueContainerIntegrationTest 和 LibraryContainerIntegrationTest 使用真实 Context。BusinessAopCompatibilityTest 保留为手动装配兼容测试，两类证据分别统计。当前测试范围见 [测试矩阵](TEST-MATRIX.md)。

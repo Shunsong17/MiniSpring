@@ -1,0 +1,18 @@
+﻿Started=2026-12-23T01:19:51.8123289+08:00
+SourceCommit=f54470f36a50d18e77dbba1b6c144589dd32836d
+WorkingTree= M README.md
+ M docs/AI-ASSISTANCE.md
+ M docs/API-CONTRACT.md
+ M docs/FIGURE-4.md
+ M docs/PATTERNS-B.md
+ M docs/TEST-MATRIX.md
+ M "docs/\347\273\204\345\221\230B\351\230\266\346\256\265\346\212\245\345\221\212.md"
+ M minispring-project/README.md
+ M scripts/Verify-Clean.ps1
+?? docs/evidence/b-final-20261223/
+?? docs/figures/figure4-aop-sequence.png
+?? docs/figures/make_figure4.py
+
+CacheInitiallyEmpty=False
+ResumeCache=True
+mvn -B -ntp -Dmaven.repo.local=D:\Codex\work\minispring-b-m2-20261223-verified -Dmaven.wagon.http.retryHandler.count=3 -DargLine=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 clean verify

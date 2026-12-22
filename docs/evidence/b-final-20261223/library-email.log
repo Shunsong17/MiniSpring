@@ -1,0 +1,36 @@
+MiniSpring 图书借阅演示（通知渠道: 模拟邮件）
+============================================================
+1) 对外对象类型: jdk.proxy2.$Proxy3（LibraryService.borrow 标注 @Monitored）
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-enter
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-start
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-end
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-exit
+2) 学生借阅 B1: BorrowRecord[borrowerId=s-1, bookId=B1, days=14]，状态=BORROWED
+3) 归还 B1 后状态: AVAILABLE
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-enter
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-start
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-end
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-exit
+4) 教师借阅 B1: BorrowRecord[borrowerId=t-1, bookId=B1, days=30]（策略随身份切换）
+   借阅记录: [BorrowRecord[borrowerId=s-1, bookId=B1, days=14], BorrowRecord[borrowerId=t-1, bookId=B1, days=30]]
+   审计事件数: 2
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-enter
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-start
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: timer-end
+12月 23, 2026 1:19:50 上午 edu.course.minispring.aop.ProxyFactory lambda$new$0
+信息: log-exit
+5) 维修中图书拒借: MAINTENANCE：图书维修中，不能借阅
+   拒借后记录数: 2，审计事件数: 2（均未增加）
+6) 邮件通知: [Email[recipient=s-1, message=借阅成功:B1:借期14天], Email[recipient=t-1, message=借阅成功:B1:借期30天]]
+7) 统计快照: totalRequests=7, successfulRequests=7, failedRequests=0

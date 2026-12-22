@@ -60,6 +60,9 @@ mvn -o clean verify              # 离线（依赖已缓存时）
 > 本仓库在 JDK 25 + Maven 3.9.16 下实际执行上述命令通过；因 `release=21`，产出字节码版本为 21，
 > 与任务书要求的 JDK 21 目标一致。CI 工作流 `.github/workflows/verify.yml` 在 Temurin 21 上执行同一命令。
 
+组员 B 在 2026 年 12 月 23 日使用 Microsoft OpenJDK 21.0.9、Maven 3.9.11 完成独立空缓存复核，
+78 项测试全部通过。原始日志与 XML 见 [执行记录](../docs/evidence/b-final-20261223/README.md)。
+
 ### Windows 控制台中文
 
 `chcp 65001` 只切换控制台代码页，不会自动改变 Java / Maven 的输出编码，只执行它仍可能乱码。

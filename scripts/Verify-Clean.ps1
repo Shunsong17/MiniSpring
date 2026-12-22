@@ -23,11 +23,22 @@ Push-Location -LiteralPath $root
 try {
     & java --version 2>&1 | Out-File -LiteralPath (Join-Path $evidence 'environment.txt') -Encoding utf8
     & mvn --version 2>&1 | Out-File -LiteralPath (Join-Path $evidence 'environment.txt') -Encoding utf8 -Append
-    "Started=$(Get-Date -Format o)`nCacheInitiallyEmpty=$(-not [bool]$cacheHasFiles)`nResumeCache=$ResumeCache`nmvn -B -ntp -Dmaven.repo.local=$cache -Dmaven.wagon.http.retryHandler.count=3 clean verify" | Out-File -LiteralPath (Join-Path $evidence 'command.txt') -Encoding utf8
+    $sourceCommit = & git rev-parse HEAD
+    $testEncoding = '-DargLine=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8'
+    "Started=$(Get-Date -Format o)`nSourceCommit=$sourceCommit`nWorkingTree=$(git status --porcelain | Out-String)`nCacheInitiallyEmpty=$(-not [bool]$cacheHasFiles)`nResumeCache=$ResumeCache`nmvn -B -ntp -Dmaven.repo.local=$cache -Dmaven.wagon.http.retryHandler.count=3 $testEncoding clean verify" | Out-File -LiteralPath (Join-Path $evidence 'command.txt') -Encoding utf8
     for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
         $attemptLog = Join-Path $evidence "attempt-$attempt.log"
-        & mvn -B -ntp "-Dmaven.repo.local=$cache" '-Dmaven.wagon.http.retryHandler.count=3' clean verify 2>&1 | Tee-Object -FilePath $attemptLog
-        $mavenExit = $LASTEXITCODE
+        # Windows PowerShell wraps native stderr as ErrorRecord. Expected Java
+        # logger output must not terminate verification before the exit code is read.
+        $savedErrorPreference = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            & mvn -B -ntp "-Dmaven.repo.local=$cache" '-Dmaven.wagon.http.retryHandler.count=3' $testEncoding clean verify 2>&1 |
+                ForEach-Object { $_.ToString() } | Tee-Object -FilePath $attemptLog
+            $mavenExit = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $savedErrorPreference
+        }
         [System.IO.File]::WriteAllText($attemptLog, [System.IO.File]::ReadAllText($attemptLog), $utf8)
         Copy-Item -LiteralPath $attemptLog -Destination $log
         if ($mavenExit -eq 0) { break }
