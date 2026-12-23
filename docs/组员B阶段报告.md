@@ -1,93 +1,101 @@
 # MiniSpring 组员 B 交付报告
 
-本报告按分工表 B-01 至 B-07 汇总组员 B 应交的代码、测试、图和技术文档素材，供组内最终设计文档统稿。组员 B 为谢昊峰，GitHub 账号为 `xhf1234`。复核日期为 2026 年 12 月 23 日，基于小组 `main` 提交 `f54470f`。
+本报告按分工表 B-01 至 B-07 汇总组员 B 的代码、测试、图和技术文档素材，供组内最终设计文档统稿。组员 B 为谢昊峰，GitHub 账号为 `xhf1234`。复核日期为 2026 年 12 月 23 日，基于小组 `main` 提交 `f54470f`。
 
 ## 一 当前结论
 
-B 的注解、JDK 动态代理、日志与计时责任链、Bean 获取统计装饰器已接入统一工程 `minispring-project/`。A 提供容器创建与装配机制，C 提供两套业务，小组提交 `cea1ceb` 完成整合。本轮保留现有生产代码，完成最新提交复核、当前交付文档、图 4、独立空缓存构建与演示证据，并修复验证脚本误将 Java 正常 stderr 当作失败的问题。
+B 的注解、JDK 动态代理、日志与计时责任链、Bean 获取统计装饰器已接入统一工程 `minispring-project/`。A 提供容器机制，C 提供场地和图书业务，小组提交 `cea1ceb` 完成整合。本轮主要完成最新提交复核、B 文档、图 4、空缓存构建及演示证据，并修复验证脚本将 Java 正常 stderr 日志误判为错误的问题。
 
-早期 B 独立工程包名为 `edu.whu.minispring`，当前 AOP 为 `edu.course.minispring.aop`，统计为 `edu.course.minispring.metrics`。此前“等待 A 接入”和“48 项测试”的结论已过期，本报告替代旧结论。历史过程仍保存在 Git 和原始日志中。
+早期 B 独立工程包名为 `edu.whu.minispring`，当前 AOP 为 `edu.course.minispring.aop`，统计为 `edu.course.minispring.metrics`。旧报告中的“等待 A 接入”和“48 项测试”已过期。本报告替代这些结论，历史实现仍可在 Git 中追溯。
 
 ## 二 分工与完成对照
 
 | 工作包 | 当前成果 | 验证与交付 |
 |---|---|---|
-| B-01 | @Monitored 运行时方法注解，实现类 public 实例方法匹配 | Monitored、ProxyFactory，T09 |
-| B-02 | JDK 接口代理、无接口监控错误、实现类请求类型错误、依赖注入最终代理 | ProxyFactory、JdkProxyBeanEnhancer，T11 单元和真实容器测试 |
-| B-03 | 独立调用上下文、日志外层与计时内层、异常解包、目标执行防重 | MethodInvocation、两个拦截器，T09、T10、InvocationContractTest |
-| B-04 | 同接口包装 BeanFactory，总数/成功/失败统计，不可变快照，内部递归不重复计数 | MetricsBeanFactory，T12、T13 和真实容器统计 |
-| B-05 | JDK 21 四模块父子 POM、JUnit 5、Surefire、CI、README、空缓存验证脚本 | 本轮构建与演示原始证据，脚本修复及复测 |
-| B-06 | T09—T13、无接口错误、业务 AOP 兼容及正式容器联调 | 27 项框架边界、4 项业务兼容、8 项容器 AOP/统计集成，另复核 C 的 5 项业务容器集成 |
-| B-07 | 图 4、三处模式矩阵、当前接口契约、测试章素材、AI 说明和交付报告 | 本目录 Markdown、图 4 PNG 和生成脚本 |
+| B-01 | @Monitored 运行时注解，实现类 public 实例方法匹配 | Monitored、ProxyFactory，T09 |
+| B-02 | JDK 接口代理、无接口监控错误、实现类请求类型错误、接口依赖注入代理 | ProxyFactory、JdkProxyBeanEnhancer，T11 单元及容器测试 |
+| B-03 | 独立调用上下文、日志外层和计时内层、异常解包、目标执行防重 | MethodInvocation、两个拦截器，T09、T10、InvocationContractTest |
+| B-04 | BeanFactory 统计装饰器、成功/失败计数、不可变快照、递归不重复计数 | MetricsBeanFactory，T12、T13 和容器测试 |
+| B-05 | JDK 21 多模块构建、JUnit 5、Surefire、CI、README、空缓存验证脚本 | 本轮构建证据、脚本修复与复测 |
+| B-06 | T09—T13、无接口异常、业务兼容与真实容器复核 | 27 项框架边界、4 项业务兼容、8 项 AOP/统计集成，另核对 C 的 5 项业务集成 |
+| B-07 | 图 4、三处模式证据、正式接口、测试矩阵、AI 说明和阶段报告 | 本目录文档、PNG 与图源 |
 
-AOP 代码位于 `minispring-project/minispring-core/src/main/java/edu/course/minispring/aop/`，统计位于同级 `metrics/`。测试位于 `minispring-tests/src/test/java/`。测试数量按用途分类，小组整合工作保留各自归属。B 的计划贡献为 33%，最终比例须结合全组实际采纳的代码、测试、文档和工时确认。
+AOP 代码位于 `minispring-project/minispring-core/src/main/java/edu/course/minispring/aop/`，统计位于同级 `metrics/`。测试在 `minispring-tests/src/test/java/`。测试按实际归属汇报，不将全组整合工作都算作 B 的独立贡献。计划贡献率为 33%，最终数值应由全组依据代码、测试、文档和工时确认。
 
 ## 三 设计实现
 
-### 代理与容器职责
+### 代理和容器职责
 
-DefaultBeanFactory 负责定义查找、依赖解析、创建、作用域和生命周期。目标初始化后经过 BeanEnhancer，JdkProxyBeanEnhancer 再交给 ProxyFactory。单例缓存最终对外对象，生命周期管理器保存原始目标，因此接口注入能得到代理，销毁回调能在原始目标执行。
+DefaultBeanFactory 负责定义查找、依赖解析、创建、作用域和生命周期。目标初始化后经过 BeanEnhancer，由 JdkProxyBeanEnhancer 调用 ProxyFactory。单例缓存最终对外对象，生命周期管理器保存原始目标，因此接口注入获得代理，销毁回调仍在目标对象上执行。
 
-按名获取精确选择定义。按类型获取依据注册实现类选择唯一候选，然后检查最终对外对象是否满足类型。JDK 代理实现业务接口，不能赋值为业务实现类，因此通过 VenueOperations、LibraryOperations 获取和注入，具体类请求已代理对象会得到明确错误。
+按类型获取先以注册实现类选择唯一候选，再校验最终对象是否可赋值。JDK 代理实现业务接口，不能赋值为业务实现类。因此 VenueOperations、LibraryOperations 等接口是对外获取和注入的类型，按实现类请求代理对象会明确失败。
 
 ### 责任链与异常
 
-每次调用新建 MethodInvocation，按 LogInterceptor → TimerInterceptor → 目标嵌套执行。完整测试轨迹为 `log-enter → timer-start → target → timer-end → log-exit`。target 为测试探针，正式拦截器产生其余四条事件。
+每次调用新建 MethodInvocation，按 LogInterceptor → TimerInterceptor → 目标方法嵌套执行。完整测试轨迹为 `log-enter → timer-start → target → timer-end → log-exit`。target 是测试探针，生产拦截器记录其余四步。
 
-日志覆盖计时拦截器和业务调用。计时使用 nanoTime，排除外层日志进入和退出开销，仍包含计时区间内的反射与链路推进开销。正常与异常均通过 finally 逆序退出。InvocationTargetException 在反射边界解包，测试比较原运行时异常对象身份。目标开始前设置已执行标记，异常后也不能使用同一上下文重试目标。
+日志包住计时和目标调用。计时用 nanoTime，排除外层日志开销，但包括计时区间内的反射和链推进。正常或异常时两个 finally 均按嵌套次序退出。InvocationTargetException 在反射边界解包，测试比较原异常对象身份。目标开始前设置执行标记，异常后也不能从同一上下文重试目标。
 
-### 统计边界
+### 获取统计边界
 
-公开链路为 `Context → MetricsBeanFactory → StateCheckedBeanFactory → DefaultBeanFactory`。按名与按类型请求各记一次。工厂内部解析依赖递归到自身，不绕回外层，因此获取一整个对象图仍只算一次外部请求。
+外部链路为 `Context → MetricsBeanFactory → StateCheckedBeanFactory → DefaultBeanFactory`。按名称和类型分别委托一次。DefaultBeanFactory 内部递归解析依赖，不重新进入外层装饰器，所以一次外部获取即使构造多个依赖也只计一次。
 
-快照满足 `totalRequests = successfulRequests + failedRequests`。注册、启动、关闭、读快照和业务调用不计数。启动后缺失、类型错误和关闭后失败均计数。启动前获取链尚未建立，失败不计数，返回零快照。统计反映获取请求，与新建对象数和业务调用数分开。
+快照满足 `totalRequests = successfulRequests + failedRequests`。注册、启动、关闭、读取快照和业务调用不计数。启动后发生的缺失、类型错误及关闭后请求计为失败。启动前装饰链尚未建立，请求不计入统计并得到零快照。
 
 ### 与 C 业务协作
 
-场地业务通过 Qualifier 选择邮件通知，reserve 经接口代理增强。图书业务从 LibraryOperations.borrow 进入代理，内部由模板方法固定流程、策略计算借期、状态对象控制操作、观察者处理成功事件、短信适配器转换第三方调用。B 的监控与获取统计保持业务规则不变。
+场地业务通过 Qualifier 选邮件通知，reserve 经接口代理增强。图书业务由 LibraryOperations.borrow 进入代理，随后协作模板方法、借阅策略、状态对象、事件观察者和短信适配器。B 的通用机制不需要修改借阅规则或通知监听器主体。
 
 ## 四 测试和构建
 
-全项目为 19 个测试类、78 项。准确命令、执行结果、环境、Surefire XML、日志和三个演示证据见 [本轮执行记录](evidence/b-final-20261223/README.md)。本轮使用 Microsoft OpenJDK 21.0.9 与 Maven 3.9.11，直接验证任务书指定的 JDK 21。
+工程包含 19 个测试类、78 项测试。环境、准确命令、Surefire XML、原始日志和三个业务演示结果见 [本轮执行记录](evidence/b-final-20261223/README.md)。本轮使用 Microsoft OpenJDK 21.0.9 与 Maven 3.9.11。
 
-从仓库根目录可运行下面的命令。
+从仓库根目录执行全量构建：
 
 ```powershell
 mvn -f minispring-project/pom.xml clean verify
+```
 
+独立 Maven 缓存验证使用：
+
+```powershell
 .\scripts\Verify-Clean.ps1 `
   -CacheDirectory 'D:\Codex\work\minispring-b-m2-20261223-verified' `
   -EvidenceDirectory '.\docs\evidence\b-final-20261223\verified'
 ```
 
-复跑空缓存验证应选择一个新的空目录，也可明确用 -ResumeCache 恢复已有下载。脚本不会清空用户原有 .m2。首轮中断和修复后验证分开留证，不把下载成功或仅打包成功计作测试通过。
+首次执行选择空缓存；复跑选择新目录或明确加 -ResumeCache。脚本不清理用户原有 .m2。只有真实执行非零测试、failures/errors/skipped 均为零并以 BUILD SUCCESS 退出才记录通过。[测试矩阵](TEST-MATRIX.md) 包含任务书映射。
 
 ## 五 可交给 C 的素材
 
-- [当前 API 契约](API-CONTRACT.md) 可用于接口与框架执行模型。
-- [三处模式证据](PATTERNS-B.md) 可直接并入十一处模式矩阵。
-- [图 4](FIGURE-4.md) 含正常和异常两条路径、PNG、Mermaid 图源与 Python 生成脚本。
-- [测试矩阵](TEST-MATRIX.md) 和 [本轮真实结果](evidence/b-final-20261223/README.md) 可用于测试章节。
-- [AI 说明](AI-ASSISTANCE.md) 区分工具执行证据与本人确认。
+- [正式 API 契约](API-CONTRACT.md)
+- [代理、责任链与装饰器证据](PATTERNS-B.md)
+- [图 4 及 PNG/Mermaid/Python 图源](FIGURE-4.md)
+- [测试矩阵和本轮执行证据](TEST-MATRIX.md)
+- [AI 辅助开发说明](AI-ASSISTANCE.md)
 
-本轮交付为 B 的代码复核与设计素材补齐。最终小组 DOCX 的封面、全组贡献率、A/C 个人总结和总 ZIP 由 C 按分工统稿，本文不声称完成了全组最终打包。
+本轮完成 B 的报告与技术素材，不代表全组最终 DOCX、贡献率和 ZIP 打包已经完成。最终总文档、其他成员总结和打包由 C 按分工统稿。
 
 ## 六 已知限制
 
 - 单线程语义，统计和并发首次创建单例没有并发安全保证。
-- 仅 JDK 接口代理，无类代理、自调用增强、事务和切点表达式。接口未声明的方法无法通过该接口调用。
-- 轨迹和耗时回调应正常返回，回调自身抛错可能影响原异常。
-- 初始化后增强失败的目标仍在关闭时清理，失败 Bean 不缓存为最终对外对象。
+- 仅 JDK 接口代理，不支持类代理、自调用增强、事务或切点表达式。
+- 轨迹和耗时回调应正常返回，回调本身抛错可能影响原异常。
+- 初始化后增强失败的目标仍会在关闭时清理，失败对象不会作为最终对象缓存。
 - 无自动扫描、字段/Setter/集合注入和值类型/Optional 依赖解析。
-- 短信为模拟组件，通知失败不回滚借阅。规则拒绝与通知阶段失败具有不同的副作用边界。
+- 短信使用模拟组件。通知失败不回滚已完成借阅，规则拒绝则在变更前抛出。
 - 无 Web 或数据库，业务数据保存在内存中。
 
-## 七 个人总结草稿
+## 七 个人总结
 
-以下供 B 本人核对后用于个人总结，不表示已经人工签认的学习经历，也不虚构工时、课堂表现或组内签字。
+### 设计实现总结
 
-这部分实现围绕两类边界组织。对象创建后，代理决定业务接口调用是否附加监控。调用方继续依赖业务接口，日志和计时通过独立拦截器组合。执行顺序需要同时说明进入与退出，日志在外层、计时在内层，对应测试中的完整轨迹。反射包装异常需要解包，调用方才能收到业务本身的错误。每次调用独立上下文和目标执行标记，也使异常后的重复推进受到约束。
+本阶段我负责框架扩展与质量部分，主要完成代理、拦截器责任链和 Bean 获取统计，并与容器及业务应用联调。代理依据实现类 public 方法上的 `@Monitored` 标记决定是否增强，通过 JDK 动态代理提供业务接口。每次调用新建 `MethodInvocation`，按日志外层、计时内层推进，目标最多执行一次。反射异常在调用边界解包，确保原业务异常继续传递，两个拦截器也能执行退出处理。
 
-另一类边界是外部获取。一个服务可能依赖多个对象，如果计数散落在内部创建路径，就会混淆请求数和对象数。装饰器保留工厂的查找与创建职责，在公开入口记录一次请求。单元测试验证包装行为，真实容器测试验证递归路径、代理身份和生命周期协作，两类证据共同支撑结论。接口整合以后，报告同样需要更新，避免代码已经接入而文档仍写着待联调。
+统计装饰器包装 `BeanFactory`，按对外获取请求统计成功、失败和总数。内部依赖解析不经过装饰器，避免重复计数。整合后，代理由容器接入并缓存，接口注入获得代理，销毁仍作用于目标对象。T09—T13 和真实容器测试覆盖调用顺序、异常、统计和代理身份。本轮使用 JDK 21 执行全量构建，78 项测试通过，三个业务演示入口也运行成功。
 
-代理、责任链和装饰器分别处理接口调用、嵌套增强步骤和获取入口，可以组合使用。后续增加监控、通知渠道或并发支持时，应先明确变化属于哪个边界，再推导断言、运行回归、更新文档与构建记录。这样的交付过程也有助于发现普通演示覆盖不到的脚本与集成问题。
+### 体会
+
+这项工作让我更明确地理解了模式与职责边界的关系。代理关注业务方法调用，责任链组织多层增强，装饰器统计 Bean 获取。它们可以组合，但观察对象不同。把日志和计时写进业务方法会分散通用逻辑，把计数放进递归创建流程则会混淆外部请求和内部依赖。依赖业务接口可以让调用方透明使用代理，也有利于隔离通知实现的变化。
+
+我还认识到，单元测试与真实容器测试需要互相补充。代理单测通过不能说明容器确实把代理注入依赖，业务演示成功也不能证明循环依赖和失败恢复正确。针对规则设计可观察断言，才能说明实现是否满足约定。整合后同步更新报告也很重要，否则已完成的功能可能仍被文档描述为待接入。今后增加能力时，我会先确认变化所在的边界，再补测试、验证构建并更新限制说明。
