@@ -1,6 +1,6 @@
 # MiniSpring 组员 B 交付报告
 
-本报告按分工表 B-01 至 B-07 汇总组员 B 的代码、测试、图和技术文档素材，供组内最终设计文档统稿。组员 B 为谢昊峰，GitHub 账号为 `xhf1234`。复核日期为 2026 年 12 月 23 日，基于小组 `main` 提交 `f54470f`。
+组员 B 为谢昊峰，GitHub 账号为 `xhf1234`。学号为2024300003092，基于小组 `main` 提交 `f54470f`。
 
 ## 一 当前结论
 
@@ -66,17 +66,9 @@ mvn -f minispring-project/pom.xml clean verify
 
 首次执行选择空缓存；复跑选择新目录或明确加 -ResumeCache。脚本不清理用户原有 .m2。只有真实执行非零测试、failures/errors/skipped 均为零并以 BUILD SUCCESS 退出才记录通过。[测试矩阵](TEST-MATRIX.md) 包含任务书映射。
 
-## 五 可交给 C 的素材
 
-- [正式 API 契约](API-CONTRACT.md)
-- [代理、责任链与装饰器证据](PATTERNS-B.md)
-- [图 4 及 PNG/Mermaid/Python 图源](FIGURE-4.md)
-- [测试矩阵和本轮执行证据](TEST-MATRIX.md)
-- [AI 辅助开发说明](AI-ASSISTANCE.md)
 
-本轮完成 B 的报告与技术素材，不代表全组最终 DOCX、贡献率和 ZIP 打包已经完成。最终总文档、其他成员总结和打包由 C 按分工统稿。
-
-## 六 已知限制
+## 五 已知限制
 
 - 单线程语义，统计和并发首次创建单例没有并发安全保证。
 - 仅 JDK 接口代理，不支持类代理、自调用增强、事务或切点表达式。
@@ -86,7 +78,7 @@ mvn -f minispring-project/pom.xml clean verify
 - 短信使用模拟组件。通知失败不回滚已完成借阅，规则拒绝则在变更前抛出。
 - 无 Web 或数据库，业务数据保存在内存中。
 
-## 七 个人总结
+## 六 个人总结
 
 ### 设计实现总结
 
