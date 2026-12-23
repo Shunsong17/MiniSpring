@@ -15,6 +15,7 @@
 | `.github/workflows/verify.yml` | CI：Temurin 21 上执行 `mvn clean verify` |
 | `MiniSpring_综合大作业任务书.docx` | 任务书 |
 | `MiniSpring_小组任务分工与实施计划.docx` | 小组分工与实施计划 |
+| [docs/个人总结报告-吴诗祺.docx](docs/个人总结报告-吴诗祺.docx) | 成员 A 个人总结报告（含可并入设计文档的设计实现总结及体会；[Markdown 源稿](docs/个人总结报告-吴诗祺.md)） |
 
 ## 一键验证
 
